@@ -483,35 +483,35 @@
   }
 
   /* ---------- Abertura: sol nascente sobre o Fuji ----------
-     Sequência de ~3,2s só com transform/opacity: o sol vermelho sobe
+     Sequência de ~4,2s só com transform/opacity: o sol vermelho sobe
      atrás da silhueta do Fuji com o brilho quente se espalhando pelo
      céu, a linha de pulso branca atravessa o disco, o disco pulsa uma
-     vez, a placa entra com impacto leve, o slogan sobe e a camada
-     inteira sobe revelando o site.
+     vez, a placa entra com impacto leve, o slogan sobe, o quadro final
+     fica parado por ~0,7s e a camada inteira sobe revelando o site.
      A saída roda em CSS puro: mesmo sem JS ela sai da frente. */
   .intro{
     position:fixed; inset:0; z-index:9999; overflow:hidden;
     background:linear-gradient(180deg, #030308 0%, #060510 52%, #0b0710 100%);
-    animation:introOut .5s cubic-bezier(.7,0,.3,1) 2.7s both;
+    animation:introOut .5s cubic-bezier(.7,0,.3,1) 3.7s both;
   }
   html.no-intro .intro{ display:none; }
   .intro-dawn{
     position:absolute; inset:0; pointer-events:none; opacity:0;
     background:radial-gradient(ellipse 75% 42% at 50% 74%, rgba(255,106,44,.20), rgba(188,0,45,.07) 45%, rgba(188,0,45,0) 70%);
-    animation:dawnIn 1.8s ease .2s both;
+    animation:dawnIn 2.1s ease .2s both;
   }
   @keyframes dawnIn{ from{ opacity:0; } to{ opacity:1; } }
   .intro-scene{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-  .intro-rise{ animation:sunRise 1.35s cubic-bezier(.25,.6,.3,1) .15s both; }
+  .intro-rise{ animation:sunRise 1.65s cubic-bezier(.25,.6,.3,1) .15s both; }
   @keyframes sunRise{ from{ transform:translateY(150px); } to{ transform:translateY(0); } }
   .intro-glow{
     transform-box:fill-box; transform-origin:center; opacity:0;
-    animation:glowIn 1.6s ease-out .15s both;
+    animation:glowIn 1.9s ease-out .15s both;
   }
   @keyframes glowIn{ from{ opacity:0; transform:scale(.55); } to{ opacity:1; transform:scale(1); } }
   .intro-discpulse{
     transform-box:fill-box; transform-origin:center;
-    animation:discPulse .55s ease-in-out 1.6s both;
+    animation:discPulse .55s ease-in-out 1.85s both;
   }
   @keyframes discPulse{
     0%{ transform:scale(1); }
@@ -522,7 +522,7 @@
     fill:none; stroke:#fff; stroke-width:6; stroke-linecap:round; stroke-linejoin:round;
     stroke-dasharray:300; stroke-dashoffset:300;
     filter:drop-shadow(0 0 6px rgba(255,255,255,.75));
-    animation:lineDraw .5s cubic-bezier(.4,0,.2,1) 1.55s both;
+    animation:lineDraw .5s cubic-bezier(.4,0,.2,1) 1.8s both;
   }
   @keyframes lineDraw{ to{ stroke-dashoffset:0; } }
   .intro-fuji{ animation:fujiIn .6s ease both; }
@@ -533,7 +533,7 @@
   }
   .intro-logo{
     display:block; width:100%; height:auto; opacity:0;
-    animation:logoImpact .55s cubic-bezier(.3,.7,.3,1) 1.95s both;
+    animation:logoImpact .55s cubic-bezier(.3,.7,.3,1) 2.2s both;
   }
   @keyframes logoImpact{
     0%{ opacity:0; transform:scale(1.14) translateY(-6px); }
@@ -545,7 +545,7 @@
     margin:14px 0 0; position:relative;
     font-size:clamp(16px, 4vw, 23px); font-style:italic; color:#fff;
     text-align:center; line-height:1.35; opacity:0;
-    animation:sloganIn .45s ease-out 2.3s both;
+    animation:sloganIn .45s ease-out 2.55s both;
   }
   @keyframes sloganIn{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:translateY(0); } }
   @keyframes introOut{
@@ -1059,7 +1059,7 @@
         removeIntro();
       }
     });
-    setTimeout(function(){ gone = true; removeIntro(); }, 4000);
+    setTimeout(function(){ gone = true; removeIntro(); }, 5500);
   })();
 </script>
 </body>
