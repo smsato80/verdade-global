@@ -274,11 +274,23 @@
     font-weight:800; letter-spacing:.12em; text-transform:uppercase;
     padding:5px 10px; border-radius:999px; white-space:nowrap;
   }
+  /* Tela estreita (~360px): o título do cartão encolhe e a linha do topo
+     pode quebrar, com a pílula descendo inteira pra linha de baixo em vez
+     de cortar na borda direita do cartão */
+  @media (max-width:480px){
+    .vcard .ep{ font-size:42px; }
+    .vcard.feature .ep{ font-size:46px; }
+    .vcard .vtop{ flex-wrap:wrap; row-gap:10px; }
+    .vcard .seal, .vcard .badge-hoje{ flex:none; }
+  }
 
-  /* Foto real da notícia dentro do cartão do episódio */
+  /* Foto real da notícia dentro do cartão do episódio.
+     O height:auto é obrigatório: sem ele, o atributo height da tag img
+     vira uma altura fixa em px, derrota o aspect-ratio e a foto sai
+     altíssima e cortada errado (bug conferido no celular e no desktop) */
   .vphoto{ margin:0; }
   .vphoto img{
-    display:block; width:100%; aspect-ratio:16/9; object-fit:cover;
+    display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover;
     border-radius:4px; border:1px solid var(--line-light);
   }
   .vphoto .vcredit{
